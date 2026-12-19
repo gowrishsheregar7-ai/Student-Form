@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Course Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Online Application Form</h1>
+      <p>Skill Development Program Registration</p>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <form id="regForm" action="submit.php" method="POST">
+      <div class="row">
+        <div class="field">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" value="Aarav Kulkarni" placeholder="Enter full name">
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" value="aarav.kulkarni@example.com" placeholder="Enter email">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="text" id="phone" name="phone" value="9876543210" maxlength="10" placeholder="10-digit mobile number">
+        </div>
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" value="2004-05-14">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Gender</label>
+          <div class="option-group">
+            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="course">Program Applying For</label>
+          <select id="course" name="course">
+            <option value="">-- Select Program --</option>
+            <option value="Full Stack Web Development" selected>Full Stack Web Development</option>
+            <option value="Data Science & Analytics">Data Science & Analytics</option>
+            <option value="Cloud Computing Essentials">Cloud Computing Essentials</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="qualification">Highest Qualification</label>
+          <input type="text" id="qualification" name="qualification" value="B.Sc. Computer Science" placeholder="e.g., B.E., B.Sc., BCA">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" value="Bengaluru" placeholder="Enter city">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Technical Skills</label>
+        <div class="option-group">
+          <label><input type="checkbox" name="skills[]" value="HTML/CSS" checked> HTML/CSS</label>
+          <label><input type="checkbox" name="skills[]" value="JavaScript" checked> JavaScript</label>
+          <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+          <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
+          <label><input type="checkbox" name="skills[]" value="SQL"> SQL</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Residential Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter full address">42 MG Road, Indiranagar, Bengaluru, Karnataka</textarea>
+      </div>
+
+      <div class="field">
+        <label class="terms">
+          <input type="checkbox" id="terms" name="terms" checked>
+          I confirm that the details entered above are accurate.
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+        <button type="button" id="sampleBtn" class="btn btn-secondary">Load Random Sample</button>
+        <button type="reset" class="btn btn-outline">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
