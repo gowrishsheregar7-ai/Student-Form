@@ -1,0 +1,7 @@
+{
+  "name": "student-application-form",
+  "private": true,
+  "devDependencies": {
+    "@netlify/functions": "^7.1.1"
+  }
+}

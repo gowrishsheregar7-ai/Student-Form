@@ -111,13 +111,18 @@ textarea:focus {
 }
 
 .error-box {
-  display: none;
   background-color: #fef2f2;
   color: #991b1b;
   border: 1px solid #fecaca;
   border-radius: 6px;
   padding: 12px 16px;
   margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.form-note {
+  margin-top: 16px;
+  color: #4b5563;
   font-size: 14px;
 }
 
@@ -142,6 +147,10 @@ textarea:focus {
   text-decoration: none;
   border: none;
   display: inline-block;
+}
+
+.btn[hidden] {
+  display: none;
 }
 
 .btn-primary {
@@ -206,6 +215,11 @@ textarea:focus {
   padding: 10px 14px;
   border-bottom: 1px solid #e5e7eb;
   font-size: 14px;
+}
+
+.summary-table td {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 .summary-table th {

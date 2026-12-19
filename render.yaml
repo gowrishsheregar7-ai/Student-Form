@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: student-form
-    runtime: docker
-    plan: free
-    healthCheckPath: /
