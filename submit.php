@@ -9,25 +9,31 @@ function clean($value) {
 }
 
 $fullname = isset($_POST["fullname"]) ? clean($_POST["fullname"]) : "";
-$email = isset($_POST["email"]) ? clean($_POST["email"]) : "";
-$phone = isset($_POST["phone"]) ? clean($_POST["phone"]) : "";
 $dob = isset($_POST["dob"]) ? clean($_POST["dob"]) : "";
 $gender = isset($_POST["gender"]) ? clean($_POST["gender"]) : "";
-$course = isset($_POST["course"]) ? clean($_POST["course"]) : "";
-$qualification = isset($_POST["qualification"]) ? clean($_POST["qualification"]) : "";
+$bloodgroup = isset($_POST["bloodgroup"]) ? clean($_POST["bloodgroup"]) : "";
+$email = isset($_POST["email"]) ? clean($_POST["email"]) : "";
+$phone = isset($_POST["phone"]) ? clean($_POST["phone"]) : "";
+$guardian = isset($_POST["guardian"]) ? clean($_POST["guardian"]) : "";
+$guardianPhone = isset($_POST["guardianPhone"]) ? clean($_POST["guardianPhone"]) : "";
+$department = isset($_POST["department"]) ? clean($_POST["department"]) : "";
+$prevSchool = isset($_POST["prevSchool"]) ? clean($_POST["prevSchool"]) : "";
+$percentage = isset($_POST["percentage"]) ? clean($_POST["percentage"]) : "";
+$passYear = isset($_POST["passYear"]) ? clean($_POST["passYear"]) : "";
 $city = isset($_POST["city"]) ? clean($_POST["city"]) : "";
+$state = isset($_POST["state"]) ? clean($_POST["state"]) : "";
 $address = isset($_POST["address"]) ? clean($_POST["address"]) : "";
 
-$skillsText = "None selected";
-if (isset($_POST["skills"]) && is_array($_POST["skills"]) && count($_POST["skills"]) > 0) {
-    $cleanedSkills = array();
-    for ($i = 0; $i < count($_POST["skills"]); $i++) {
-        $cleanedSkills[] = clean($_POST["skills"][$i]);
+$activitiesText = "None selected";
+if (isset($_POST["activities"]) && is_array($_POST["activities"]) && count($_POST["activities"]) > 0) {
+    $cleanedActivities = array();
+    for ($i = 0; $i < count($_POST["activities"]); $i++) {
+        $cleanedActivities[] = clean($_POST["activities"][$i]);
     }
-    $skillsText = implode(", ", $cleanedSkills);
+    $activitiesText = implode(", ", $cleanedActivities);
 }
 
-$appId = "APP-" . rand(100000, 999999);
+$appId = "ADM-2026-" . rand(1000, 9999);
 date_default_timezone_set("Asia/Kolkata");
 $submittedAt = date("d M Y, h:i A");
 ?>
@@ -36,34 +42,27 @@ $submittedAt = date("d M Y, h:i A");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration Confirmation</title>
+  <title>Student Application Submitted</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <span class="badge">Registration Successful</span>
-      <h1>Application Summary</h1>
-      <p>Your registration details have been recorded and formatted below.</p>
+      <span class="badge">Application Submitted Successfully</span>
+      <h1>Student Application Summary</h1>
+      <p>Undergraduate Admissions | Academic Year 2026–2027</p>
     </div>
 
     <div class="meta">
-      <div><strong>Application ID:</strong> <?php echo $appId; ?></div>
+      <div><strong>Application No:</strong> <?php echo $appId; ?></div>
       <div><strong>Submitted On:</strong> <?php echo $submittedAt; ?></div>
     </div>
 
+    <h2 class="section-title">Personal Information</h2>
     <table class="summary-table">
       <tr>
-        <th>Full Name</th>
+        <th>Student Full Name</th>
         <td><?php echo $fullname; ?></td>
-      </tr>
-      <tr>
-        <th>Email Address</th>
-        <td><?php echo $email; ?></td>
-      </tr>
-      <tr>
-        <th>Phone Number</th>
-        <td><?php echo $phone; ?></td>
       </tr>
       <tr>
         <th>Date of Birth</th>
@@ -74,20 +73,56 @@ $submittedAt = date("d M Y, h:i A");
         <td><?php echo $gender; ?></td>
       </tr>
       <tr>
-        <th>Selected Program</th>
-        <td><?php echo $course; ?></td>
+        <th>Blood Group</th>
+        <td><?php echo $bloodgroup; ?></td>
       </tr>
       <tr>
-        <th>Highest Qualification</th>
-        <td><?php echo $qualification; ?></td>
+        <th>Student Email</th>
+        <td><?php echo $email; ?></td>
       </tr>
       <tr>
-        <th>Technical Skills</th>
-        <td><?php echo $skillsText; ?></td>
+        <th>Student Phone</th>
+        <td><?php echo $phone; ?></td>
       </tr>
       <tr>
-        <th>City</th>
-        <td><?php echo $city; ?></td>
+        <th>Parent / Guardian Name</th>
+        <td><?php echo $guardian; ?></td>
+      </tr>
+      <tr>
+        <th>Parent / Guardian Phone</th>
+        <td><?php echo $guardianPhone; ?></td>
+      </tr>
+    </table>
+
+    <h2 class="section-title">Academic Details</h2>
+    <table class="summary-table">
+      <tr>
+        <th>Department Applied</th>
+        <td><?php echo $department; ?></td>
+      </tr>
+      <tr>
+        <th>Previous School / College</th>
+        <td><?php echo $prevSchool; ?></td>
+      </tr>
+      <tr>
+        <th>12th / PUC Percentage</th>
+        <td><?php echo $percentage; ?>%</td>
+      </tr>
+      <tr>
+        <th>Year of Passing</th>
+        <td><?php echo $passYear; ?></td>
+      </tr>
+      <tr>
+        <th>Extracurricular Interests</th>
+        <td><?php echo $activitiesText; ?></td>
+      </tr>
+    </table>
+
+    <h2 class="section-title">Contact Address</h2>
+    <table class="summary-table">
+      <tr>
+        <th>City & State</th>
+        <td><?php echo $city . ", " . $state; ?></td>
       </tr>
       <tr>
         <th>Residential Address</th>
@@ -97,7 +132,7 @@ $submittedAt = date("d M Y, h:i A");
 
     <div class="actions no-print">
       <button type="button" class="btn btn-primary" onclick="window.print()">Print Application</button>
-      <a href="index.html" class="btn btn-outline">Submit Another Response</a>
+      <a href="index.html" class="btn btn-outline">Submit Another Application</a>
     </div>
   </div>
 </body>

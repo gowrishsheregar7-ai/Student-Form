@@ -3,39 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Course Registration</title>
+  <title>Student Application Form</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>Online Application Form</h1>
-      <p>Skill Development Program Registration</p>
+      <h1>Student Application Form</h1>
+      <p>Undergraduate Admissions | Academic Year 2026–2027</p>
     </div>
 
     <div id="errorBox" class="error-box"></div>
 
-    <form id="regForm" action="submit.php" method="POST">
+    <form id="appForm" action="submit.php" method="POST">
+      <h2 class="section-title">Personal Information</h2>
       <div class="row">
         <div class="field">
-          <label for="fullname">Full Name</label>
-          <input type="text" id="fullname" name="fullname" value="Aarav Kulkarni" placeholder="Enter full name">
-        </div>
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" value="aarav.kulkarni@example.com" placeholder="Enter email">
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="phone">Phone Number</label>
-          <input type="text" id="phone" name="phone" value="9876543210" maxlength="10" placeholder="10-digit mobile number">
+          <label for="fullname">Student Full Name</label>
+          <input type="text" id="fullname" name="fullname" value="Rohan Deshmukh" placeholder="Enter full name">
         </div>
         <div class="field">
           <label for="dob">Date of Birth</label>
-          <input type="date" id="dob" name="dob" value="2004-05-14">
+          <input type="date" id="dob" name="dob" value="2007-04-18">
         </div>
       </div>
 
@@ -49,55 +39,117 @@
           </div>
         </div>
         <div class="field">
-          <label for="course">Program Applying For</label>
-          <select id="course" name="course">
-            <option value="">-- Select Program --</option>
-            <option value="Full Stack Web Development" selected>Full Stack Web Development</option>
-            <option value="Data Science & Analytics">Data Science & Analytics</option>
-            <option value="Cloud Computing Essentials">Cloud Computing Essentials</option>
-            <option value="UI/UX Design">UI/UX Design</option>
+          <label for="bloodgroup">Blood Group</label>
+          <select id="bloodgroup" name="bloodgroup">
+            <option value="">-- Select --</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+" selected>B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
           </select>
         </div>
       </div>
 
       <div class="row">
         <div class="field">
-          <label for="qualification">Highest Qualification</label>
-          <input type="text" id="qualification" name="qualification" value="B.Sc. Computer Science" placeholder="e.g., B.E., B.Sc., BCA">
+          <label for="email">Student Email</label>
+          <input type="email" id="email" name="email" value="rohan.deshmukh@example.com" placeholder="Enter email">
         </div>
         <div class="field">
-          <label for="city">City</label>
-          <input type="text" id="city" name="city" value="Bengaluru" placeholder="Enter city">
+          <label for="phone">Student Phone</label>
+          <input type="text" id="phone" name="phone" value="9823456710" maxlength="10" placeholder="10-digit mobile number">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="guardian">Parent / Guardian Name</label>
+          <input type="text" id="guardian" name="guardian" value="Vikram Deshmukh" placeholder="Enter parent/guardian name">
+        </div>
+        <div class="field">
+          <label for="guardianPhone">Parent / Guardian Phone</label>
+          <input type="text" id="guardianPhone" name="guardianPhone" value="9823001122" maxlength="10" placeholder="10-digit mobile number">
+        </div>
+      </div>
+
+      <h2 class="section-title">Academic Details</h2>
+      <div class="row">
+        <div class="field">
+          <label for="department">Department Applying For</label>
+          <select id="department" name="department">
+            <option value="">-- Select Department --</option>
+            <option value="Computer Science & Engineering" selected>Computer Science & Engineering</option>
+            <option value="Electronics & Communication">Electronics & Communication</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+            <option value="Information Science">Information Science</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prevSchool">Previous School / PU College</label>
+          <input type="text" id="prevSchool" name="prevSchool" value="Fergusson Junior College, Pune" placeholder="Enter institution name">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="percentage">12th / PUC Percentage (%)</label>
+          <input type="number" id="percentage" name="percentage" value="91.4" step="0.1" min="0" max="100" placeholder="e.g., 89.5">
+        </div>
+        <div class="field">
+          <label for="passYear">Year of Passing</label>
+          <select id="passYear" name="passYear">
+            <option value="">-- Select Year --</option>
+            <option value="2026" selected>2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
         </div>
       </div>
 
       <div class="field">
-        <label>Technical Skills</label>
+        <label>Extracurricular Interests</label>
         <div class="option-group">
-          <label><input type="checkbox" name="skills[]" value="HTML/CSS" checked> HTML/CSS</label>
-          <label><input type="checkbox" name="skills[]" value="JavaScript" checked> JavaScript</label>
-          <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
-          <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
-          <label><input type="checkbox" name="skills[]" value="SQL"> SQL</label>
+          <label><input type="checkbox" name="activities[]" value="Sports" checked> Sports</label>
+          <label><input type="checkbox" name="activities[]" value="Robotics" checked> Robotics</label>
+          <label><input type="checkbox" name="activities[]" value="Music & Arts"> Music & Arts</label>
+          <label><input type="checkbox" name="activities[]" value="Debate Club"> Debate Club</label>
+          <label><input type="checkbox" name="activities[]" value="NCC / NSS"> NCC / NSS</label>
+        </div>
+      </div>
+
+      <h2 class="section-title">Contact Address</h2>
+      <div class="row">
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" value="Pune" placeholder="Enter city">
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <input type="text" id="state" name="state" value="Maharashtra" placeholder="Enter state">
         </div>
       </div>
 
       <div class="field">
         <label for="address">Residential Address</label>
-        <textarea id="address" name="address" rows="3" placeholder="Enter full address">42 MG Road, Indiranagar, Bengaluru, Karnataka</textarea>
+        <textarea id="address" name="address" rows="3" placeholder="Enter full address">24 Shivajinagar, Near JM Road, Pune - 411005</textarea>
       </div>
 
       <div class="field">
         <label class="terms">
-          <input type="checkbox" id="terms" name="terms" checked>
-          I confirm that the details entered above are accurate.
+          <input type="checkbox" id="declaration" name="declaration" checked>
+          I hereby declare that all details furnished in this student application are true and correct.
         </label>
       </div>
 
       <div class="actions">
         <button type="submit" class="btn btn-primary">Submit Application</button>
         <button type="button" id="sampleBtn" class="btn btn-secondary">Load Random Sample</button>
-        <button type="reset" class="btn btn-outline">Reset</button>
+        <button type="reset" class="btn btn-outline">Reset Form</button>
       </div>
     </form>
   </div>

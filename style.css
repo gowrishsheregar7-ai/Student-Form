@@ -1,4 +1,4 @@
-    * {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -13,7 +13,7 @@ body {
 }
 
 .container {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   background: #ffffff;
   border-radius: 10px;
@@ -38,6 +38,21 @@ body {
   margin-top: 4px;
 }
 
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d4ed8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 6px;
+  margin: 22px 0 14px;
+}
+
+.section-title:first-of-type {
+  margin-top: 0;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -45,7 +60,7 @@ body {
 }
 
 .field {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 label {
@@ -59,6 +74,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="date"],
+input[type="number"],
 select,
 textarea {
   width: 100%;
@@ -105,11 +121,16 @@ textarea:focus {
   font-size: 14px;
 }
 
+.error-box ul {
+  margin-top: 6px;
+  margin-left: 18px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .btn {
@@ -176,13 +197,13 @@ textarea:focus {
 .summary-table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .summary-table th,
 .summary-table td {
   text-align: left;
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid #e5e7eb;
   font-size: 14px;
 }
